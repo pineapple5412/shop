@@ -1,0 +1,770 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>御膳坊 · 中餐厅</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            color: #2c2c2c;
+            background: #fcf8f3;
+            overflow-x: hidden;
+        }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        .top-bar {
+            background: #8b0000;
+            color: #f5e6c8;
+            text-align: center;
+            padding: 6px 0;
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+        .top-bar span { margin: 0 16px; }
+
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(252, 248, 243, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(139, 0, 0, 0.1);
+        }
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+        .logo { display: flex; align-items: center; gap: 10px; }
+        .logo-icon { font-size: 32px; }
+        .logo-text {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 26px;
+            font-weight: 900;
+            color: #8b0000;
+            line-height: 1;
+        }
+        .logo-text small {
+            display: block;
+            font-family: 'Noto Sans SC', sans-serif;
+            font-size: 11px;
+            font-weight: 300;
+            letter-spacing: 4px;
+            color: #a0522d;
+        }
+        .nav { display: flex; gap: 32px; align-items: center; }
+        .nav a {
+            font-size: 15px;
+            font-weight: 500;
+            color: #3a3a3a;
+            transition: color .3s;
+            position: relative;
+        }
+        .nav a::after {
+            content: '';
+            position: absolute;
+            left: 0; bottom: -4px;
+            width: 0; height: 2px;
+            background: #8b0000;
+            transition: width .3s;
+        }
+        .nav a:hover { color: #8b0000; }
+        .nav a:hover::after { width: 100%; }
+        .nav .btn-reserve {
+            background: #8b0000;
+            color: #f5e6c8 !important;
+            padding: 8px 22px;
+            border-radius: 4px;
+            font-weight: 700;
+            transition: background .3s;
+        }
+        .nav .btn-reserve::after { display: none; }
+        .nav .btn-reserve:hover { background: #a52a2a; }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+        .hamburger span {
+            width: 28px; height: 3px;
+            background: #8b0000;
+            border-radius: 2px;
+            transition: .3s;
+        }
+
+        .hero {
+            position: relative;
+            height: 92vh;
+            min-height: 520px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d0808 50%, #1a1a1a 100%);
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(139,0,0,.25) 0%, transparent 50%),
+                radial-gradient(circle at 80% 30%, rgba(218,165,32,.12) 0%, transparent 40%),
+                radial-gradient(circle at 50% 80%, rgba(139,0,0,.15) 0%, transparent 40%);
+            pointer-events: none;
+        }
+        .hero-particles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+        .particle {
+            position: absolute;
+            width: 4px; height: 4px;
+            background: rgba(218,165,32,.4);
+            border-radius: 50%;
+            animation: floatUp linear infinite;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+        }
+        .hero-content { position: relative; z-index: 2; }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(218,165,32,.15);
+            border: 1px solid rgba(218,165,32,.3);
+            color: #d4a853;
+            padding: 6px 24px;
+            border-radius: 30px;
+            font-size: 13px;
+            letter-spacing: 4px;
+            margin-bottom: 24px;
+        }
+        .hero h1 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: clamp(52px, 10vw, 100px);
+            font-weight: 900;
+            color: #f5e6c8;
+            line-height: 1.15;
+            text-shadow: 0 4px 40px rgba(0,0,0,.5);
+        }
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, #d4a853, #f5d78e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero p {
+            font-size: 18px;
+            color: rgba(245,230,200,.7);
+            margin-top: 20px;
+            max-width: 560px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+        .hero-actions { margin-top: 36px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #8b0000, #a52a2a);
+            color: #f5e6c8;
+            padding: 14px 40px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: transform .3s, box-shadow .3s;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(139,0,0,.4);
+        }
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            color: #f5e6c8;
+            padding: 14px 40px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 500;
+            border: 1px solid rgba(245,230,200,.3);
+            cursor: pointer;
+            transition: background .3s, border-color .3s;
+        }
+        .btn-outline:hover {
+            background: rgba(245,230,200,.08);
+            border-color: #d4a853;
+        }
+        .hero-scroll {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: rgba(245,230,200,.4);
+            font-size: 12px;
+            letter-spacing: 2px;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        section { padding: 100px 0; }
+        .section-tag {
+            display: inline-block;
+            color: #8b0000;
+            font-size: 13px;
+            letter-spacing: 4px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        .section-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: clamp(30px, 5vw, 44px);
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+        }
+        .section-sub {
+            color: #777;
+            font-size: 16px;
+            max-width: 600px;
+            line-height: 1.7;
+        }
+        .text-center { text-align: center; }
+        .mx-auto { margin-left: auto; margin-right: auto; }
+
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-top: 48px; }
+        .about-image {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 420px;
+            background: linear-gradient(135deg, #2d0808, #4a1a1a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .about-image .placeholder-text {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 80px;
+            color: rgba(245,230,200,.08);
+            letter-spacing: 20px;
+            user-select: none;
+        }
+        .about-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 2px solid rgba(218,165,32,.15);
+            border-radius: 12px;
+            pointer-events: none;
+        }
+        .about-text h3 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 28px;
+            color: #1a1a1a;
+            margin-bottom: 16px;
+        }
+        .about-text p { color: #666; line-height: 1.9; margin-bottom: 16px; }
+        .about-signature { display: flex; align-items: center; gap: 16px; margin-top: 24px; }
+        .about-signature img {
+            width: 56px; height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8b0000, #a52a2a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: #f5e6c8;
+        }
+        .about-signature div strong { display: block; font-size: 16px; }
+        .about-signature div span { font-size: 13px; color: #999; }
+
+        .featured { background: linear-gradient(180deg, #fcf8f3 0%, #f5ede1 100%); }
+        .dish-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 48px; }
+        .dish-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,.06);
+            transition: transform .4s, box-shadow .4s;
+            cursor: pointer;
+        }
+        .dish-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0,0,0,.12);
+        }
+        .dish-img {
+            height: 240px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 72px;
+            position: relative;
+            overflow: hidden;
+        }
+        .dish-img::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 60%;
+            background: linear-gradient(transparent, rgba(0,0,0,.3));
+            pointer-events: none;
+        }
+        .dish-tag {
+            position: absolute;
+            top: 16px; left: 16px;
+            background: #8b0000;
+            color: #f5e6c8;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 2;
+        }
+        .dish-body { padding: 24px; }
+        .dish-body h4 { font-family: 'Noto Serif SC', serif; font-size: 20px; margin-bottom: 6px; color: #1a1a1a; }
+        .dish-body .dish-en { font-size: 13px; color: #aaa; margin-bottom: 10px; }
+        .dish-body p { color: #777; font-size: 14px; line-height: 1.7; }
+        .dish-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #f0f0f0;
+        }
+        .dish-price { font-family: 'Noto Serif SC', serif; font-size: 20px; font-weight: 700; color: #8b0000; }
+        .dish-price small { font-size: 13px; font-weight: 400; color: #999; }
+
+        .stats { background: #1a1a1a; padding: 80px 0; }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+        .stat-item { text-align: center; }
+        .stat-item .num { font-family: 'Noto Serif SC', serif; font-size: 44px; font-weight: 700; color: #d4a853; }
+        .stat-item .label { font-size: 14px; color: rgba(245,230,200,.5); margin-top: 6px; letter-spacing: 2px; }
+
+        .review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 48px; }
+        .review-card {
+            background: #fff;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,.05);
+            position: relative;
+        }
+        .review-card::before {
+            content: '\201C';
+            font-size: 60px;
+            line-height: 1;
+            color: rgba(139,0,0,.1);
+            position: absolute;
+            top: 16px; right: 24px;
+            font-family: serif;
+        }
+        .review-stars { color: #d4a853; font-size: 16px; margin-bottom: 12px; }
+        .review-card p { color: #666; line-height: 1.8; font-size: 14px; }
+        .review-author { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
+        .review-author .avatar {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8b0000, #a52a2a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f5e6c8;
+            font-weight: 700;
+            font-size: 16px;
+        }
+        .review-author div strong { font-size: 14px; display: block; }
+        .review-author div span { font-size: 12px; color: #aaa; }
+
+        .reservation {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d0808 100%);
+            padding: 100px 0;
+            text-align: center;
+        }
+        .reservation .section-title { color: #f5e6c8; }
+        .reservation .section-sub { color: rgba(245,230,200,.6); }
+        .reservation-info { display: flex; justify-content: center; gap: 60px; margin-top: 48px; flex-wrap: wrap; }
+        .reservation-info > div { text-align: center; }
+        .reservation-info .icon { font-size: 32px; margin-bottom: 12px; }
+        .reservation-info h5 { color: #d4a853; font-size: 14px; letter-spacing: 2px; margin-bottom: 6px; }
+        .reservation-info p { color: rgba(245,230,200,.7); font-size: 14px; }
+
+        .footer { background: #111; padding: 48px 0 24px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,.06); }
+        .footer-brand .logo-text { color: #f5e6c8; }
+        .footer-brand .logo-text small { color: rgba(245,230,200,.4); }
+        .footer-brand p { color: rgba(245,230,200,.4); font-size: 14px; line-height: 1.8; margin-top: 16px; max-width: 300px; }
+        .footer h5 { color: #d4a853; font-size: 14px; letter-spacing: 2px; margin-bottom: 16px; }
+        .footer ul li { margin-bottom: 10px; }
+        .footer ul li a { color: rgba(245,230,200,.4); font-size: 14px; transition: color .3s; }
+        .footer ul li a:hover { color: #d4a853; }
+        .footer-bottom { text-align: center; padding-top: 24px; color: rgba(245,230,200,.25); font-size: 13px; }
+
+        @media (max-width: 992px) {
+            .about-grid { grid-template-columns: 1fr; gap: 40px; }
+            .dish-grid { grid-template-columns: repeat(2, 1fr); }
+            .review-grid { grid-template-columns: repeat(2, 1fr); }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .nav {
+                position: fixed;
+                top: 0; left: 0; right: 0; bottom: 0;
+                background: rgba(252,248,243,.98);
+                flex-direction: column;
+                justify-content: center;
+                gap: 24px;
+                transform: translateX(100%);
+                transition: transform .4s;
+                z-index: 200;
+            }
+            .nav.open { transform: translateX(0); }
+            .hamburger { display: flex; z-index: 300; }
+            .hero h1 { font-size: 48px; }
+            .dish-grid { grid-template-columns: 1fr; }
+            .review-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr; }
+            .reservation-info { flex-direction: column; gap: 32px; }
+            section { padding: 60px 0; }
+        }
+        @media (max-width: 480px) {
+            .hero { height: 80vh; min-height: 400px; }
+            .hero h1 { font-size: 36px; }
+            .btn-primary, .btn-outline { padding: 12px 28px; font-size: 14px; }
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity .6s ease, transform .6s ease;
+        }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+<div class="top-bar">
+    <span>📍 北京市朝阳区王府大街 88 号</span>
+    <span>📞 010-8888-6666</span>
+    <span>🕐 11:00 - 22:00</span>
+</div>
+
+<header class="header">
+    <div class="container header-inner">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">🥟</span>
+            <div class="logo-text">
+                御膳坊
+                <small>YU SHAN FANG · 中餐厅</small>
+            </div>
+        </a>
+        <nav class="nav" id="nav">
+            <a href="index.html">首页</a>
+            <a href="menu.html">菜单</a>
+            <a href="#about">关于我们</a>
+            <a href="#reviews">顾客评价</a>
+            <a href="#reservation" class="btn-reserve">预订餐位</a>
+        </nav>
+        <button class="hamburger" id="hamburger" aria-label="菜单">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-particles" id="particles"></div>
+    <div class="hero-content">
+        <div class="hero-badge">✦ 始于 1998</div>
+        <h1>
+            传承<br/>
+            <span class="highlight">中华味道</span>
+        </h1>
+        <p>精选时令食材，匠心烹制地道中式佳肴。<br/>三十载传承，只为呈现最纯正的家乡味道。</p>
+        <div class="hero-actions">
+            <a href="menu.html" class="btn-primary">浏览菜单 →</a>
+            <a href="#reservation" class="btn-outline">预约餐位</a>
+        </div>
+    </div>
+    <div class="hero-scroll">
+        <span>向下探索</span>
+        <span>↓</span>
+    </div>
+</section>
+
+<section id="about">
+    <div class="container">
+        <div class="text-center">
+            <span class="section-tag">关于我们</span>
+            <h2 class="section-title">三十载 · 一味传承</h2>
+            <p class="section-sub mx-auto">从北京胡同里的一个小馆，到如今享誉京城的中餐名店，我们始终坚守对美食的初心。</p>
+        </div>
+        <div class="about-grid fade-up">
+            <div class="about-image">
+                <div class="placeholder-text">御膳坊</div>
+            </div>
+            <div class="about-text">
+                <h3>匠心 · 传承 · 创新</h3>
+                <p>御膳坊创立于 1998 年，由国宴大师王建国先生一手创办。三十年来，我们秉承"取材自然、尊重传统、融入创新"的理念，将中华美食的精髓呈现给每一位食客。</p>
+                <p>我们的每一道菜品都经过精心研发——从选材到烹制，从摆盘到上桌，每一个环节都倾注了厨师团队的心血。招牌北京烤鸭选用优质填鸭，果木慢火烤制，皮脆肉嫩；川香水煮鱼严选鲜活黑鱼，搭配秘制麻辣汤底，让人回味无穷。</p>
+                <div class="about-signature">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Ccircle cx='28' cy='28' r='28' fill='%238b0000'/%3E%3Ctext x='28' y='36' text-anchor='middle' font-size='26' fill='%23f5e6c8' font-family='serif' font-weight='bold'%3E王%3C/text%3E%3C/svg%3E" alt="chef"/>
+                    <div>
+                        <strong>王建国</strong>
+                        <span>创始人 & 行政总厨 · 国宴大师</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="featured" id="menu">
+    <div class="container">
+        <div class="text-center">
+            <span class="section-tag">招牌推荐</span>
+            <h2 class="section-title">主厨精选</h2>
+            <p class="section-sub mx-auto">每一道都是主厨的得意之作，点击查看完整菜单</p>
+        </div>
+        <div class="dish-grid">
+            <div class="dish-card fade-up">
+                <div class="dish-img" style="background: linear-gradient(135deg, #3d0c0c, #6b1a1a);">
+                    🦆
+                    <span class="dish-tag">招牌</span>
+                </div>
+                <div class="dish-body">
+                    <h4>京城烤鸭</h4>
+                    <div class="dish-en">Peking Roast Duck</div>
+                    <p>精选优质填鸭，果木慢火烤制，皮脆肉嫩，搭配薄饼、甜面酱与葱丝，入口即化。</p>
+                    <div class="dish-footer">
+                        <span class="dish-price">¥198 <small>/ 只</small></span>
+                        <span style="color:#d4a853;">★★★★★</span>
+                    </div>
+                </div>
+            </div>
+            <div class="dish-card fade-up">
+                <div class="dish-img" style="background: linear-gradient(135deg, #1a3d1a, #2d6b2d);">
+                    🌶️
+                    <span class="dish-tag">川味</span>
+                </div>
+                <div class="dish-body">
+                    <h4>川香水煮鱼</h4>
+                    <div class="dish-en">Sichuan Boiled Fish</div>
+                    <p>严选鲜活黑鱼，搭配秘制麻辣汤底、花椒与干辣椒，热油泼洒，香气四溢，麻辣鲜香。</p>
+                    <div class="dish-footer">
+                        <span class="dish-price">¥168 <small>/ 份</small></span>
+                        <span style="color:#d4a853;">★★★★★</span>
+                    </div>
+                </div>
+            </div>
+            <div class="dish-card fade-up">
+                <div class="dish-img" style="background: linear-gradient(135deg, #2d1a08, #5c3a1a);">
+                    🥟
+                    <span class="dish-tag">经典</span>
+                </div>
+                <div class="dish-body">
+                    <h4>翡翠虾饺皇</h4>
+                    <div class="dish-en">Crystal Shrimp Dumplings</div>
+                    <p>薄如蝉翼的水晶皮包裹鲜嫩大虾与翡翠菠菜汁，晶莹剔透，鲜美多汁，广式早茶必备。</p>
+                    <div class="dish-footer">
+                        <span class="dish-price">¥88 <small>/ 笼</small></span>
+                        <span style="color:#d4a853;">★★★★★</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center" style="margin-top:40px;">
+            <a href="menu.html" class="btn-primary">查看完整菜单 →</a>
+        </div>
+    </div>
+</section>
+
+<div class="stats">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item fade-up">
+                <div class="num">30+</div>
+                <div class="label">年 品 牌 历 史</div>
+            </div>
+            <div class="stat-item fade-up">
+                <div class="num">200+</div>
+                <div class="label">道 精 品 菜 肴</div>
+            </div>
+            <div class="stat-item fade-up">
+                <div class="num">50k+</div>
+                <div class="label">满 意 食 客</div>
+            </div>
+            <div class="stat-item fade-up">
+                <div class="num">98%</div>
+                <div class="label">顾 客 好 评 率</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section id="reviews">
+    <div class="container">
+        <div class="text-center">
+            <span class="section-tag">顾客评价</span>
+            <h2 class="section-title">食客心声</h2>
+            <p class="section-sub mx-auto">来自真实食客的评价与反馈</p>
+        </div>
+        <div class="review-grid">
+            <div class="review-card fade-up">
+                <div class="review-stars">★★★★★</div>
+                <p>"在北京吃过的最正宗的烤鸭！皮脆肉嫩，蘸上甜面酱配上葱丝黄瓜，简直人间美味。环境也很有中国风，适合招待外地来的朋友。"</p>
+                <div class="review-author">
+                    <div class="avatar">李</div>
+                    <div><strong>李先生</strong><span>北京本地食客 · 2025-12 到访</span></div>
+                </div>
+            </div>
+            <div class="review-card fade-up">
+                <div class="review-stars">★★★★★</div>
+                <p>"水煮鱼太惊艳了！麻辣鲜香，鱼片嫩滑无刺，底下的豆芽和粉条吸饱了汤汁，十分下饭。分量也很足，两个人吃一份完全够了。"</p>
+                <div class="review-author">
+                    <div class="avatar">张</div>
+                    <div><strong>张女士</strong><span>上海游客 · 2026-01 到访</span></div>
+                </div>
+            </div>
+            <div class="review-card fade-up">
+                <div class="review-stars">★★★★★</div>
+                <p>"家庭聚餐首选！菜品精致、服务周到，连我挑剔的爸妈都赞不绝口。特别推荐翡翠虾饺皇，小朋友超爱吃。已经推荐给好多朋友了。"</p>
+                <div class="review-author">
+                    <div class="avatar">王</div>
+                    <div><strong>王女士</strong><span>家庭聚餐 · 2026-03 到访</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="reservation" id="reservation">
+    <div class="container">
+        <span class="section-tag" style="color:#d4a853;">联系我们</span>
+        <h2 class="section-title">预订餐位</h2>
+        <p class="section-sub mx-auto">欢迎来电或到店预订，我们期待为您服务</p>
+        <div class="reservation-info">
+            <div class="fade-up">
+                <div class="icon">📍</div>
+                <h5>地址</h5>
+                <p>北京市朝阳区王府大街 88 号<br/>御膳坊大厦 1-3 层</p>
+            </div>
+            <div class="fade-up">
+                <div class="icon">📞</div>
+                <h5>电话</h5>
+                <p>010-8888-6666<br/>010-8888-7777</p>
+            </div>
+            <div class="fade-up">
+                <div class="icon">🕐</div>
+                <h5>营业时间</h5>
+                <p>周一至周日<br/>11:00 - 22:00</p>
+            </div>
+            <div class="fade-up">
+                <div class="icon">📧</div>
+                <h5>邮箱</h5>
+                <p>reserve@yushanfang.com<br/>info@yushanfang.com</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo-text">
+                    御膳坊
+                    <small>YU SHAN FANG</small>
+                </div>
+                <p>传承中华美食文化，匠心烹制每一道佳肴。始于 1998，不忘初心。</p>
+            </div>
+            <div>
+                <h5>快速链接</h5>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="menu.html">菜单</a></li>
+                    <li><a href="#about">关于我们</a></li>
+                    <li><a href="#reviews">顾客评价</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5>菜单分类</h5>
+                <ul>
+                    <li><a href="menu.html#appetizer">开胃菜</a></li>
+                    <li><a href="menu.html#main">主菜</a></li>
+                    <li><a href="menu.html#soup">汤品</a></li>
+                    <li><a href="menu.html#dessert">甜品饮品</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5>关注我们</h5>
+                <ul>
+                    <li><a href="#">微信公众号</a></li>
+                    <li><a href="#">小红书</a></li>
+                    <li><a href="#">抖音</a></li>
+                    <li><a href="#">大众点评</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 御膳坊 Yu Shan Fang. All Rights Reserved.
+        </div>
+    </div>
+</footer>
+
+<script>
+    const hamburger = document.getElementById('hamburger');
+    const nav = document.getElementById('nav');
+    hamburger.addEventListener('click', () => nav.classList.toggle('open'));
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+    (function() {
+        const container = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.width = p.style.height = (2 + Math.random() * 4) + 'px';
+            p.style.animationDuration = (8 + Math.random() * 16) + 's';
+            p.style.animationDelay = (Math.random() * 10) + 's';
+            p.style.opacity = 0.2 + Math.random() * 0.4;
+            container.appendChild(p);
+        }
+    })();
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) e.target.classList.add('visible');
+        });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
